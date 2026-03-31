@@ -16,7 +16,7 @@ string RLE1_encode(const string& input) {
             i++;
         }
        
-        result += char(count);
+        result += to_string(count); // թիվը դարձնում է տեքստ
         result += input[i];
     }
 
@@ -24,20 +24,22 @@ string RLE1_encode(const string& input) {
 }
 
 // --- DECODE ---
+
 string RLE1_decode(const string& input) {
     string result = "";
     int n = input.length();
-    int i = 0;
-
-    while (i < n) {
-        int count = 0;
-
-        count = input[i];
+    
+    for (int i = 0; i < n; i++) {
+        string numStr = "";
+        // Հավաքում ենք բոլոր թվանշանները
+        while (isdigit(input[i])) {
+            numStr += input[i];
+            i++;
+        }
         
-        result.append(count,input[i+1]);
-        i+=2;
+        int count = stoi(numStr); // Տեքստային թիվը դարձնում ենք int
+        result.append(count, input[i]);
     }
-
     return result;
 }
 
